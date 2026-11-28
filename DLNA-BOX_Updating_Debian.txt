@@ -1,0 +1,50 @@
+DLNA-BOX System Update & Cleanup Guide
+
+Because the DLNA-BOX Appliance is strictly locked down to your local network by default, it cannot check for software updates on its own. Whenever you want to install Debian security patches or package updates, attach a keyboard and monitor to the machine (where tty1 automatically logs in as root) and follow these three steps.
+
+Step 1: Temporarily Enable Internet Access
+
+Run these commands to temporarily bypass the gateway blocker, clear the active firewall rules in memory, and request a normal DHCP lease from your router:
+bash
+chmod -x /etc/dhcp/dhclient-enter-hooks.d/no-default-route
+nft flush ruleset
+dhclient -r && dhclient
+
+
+Step 2: Download & Install Debian Updates
+
+Once online, refresh the package lists and install all available updates:
+bash
+apt update && apt full-upgrade -y
+Use code with caution.
+(Note: Keep an eye on the output to see if a linux-image-* kernel package is updated, as that requires one extra cleanup command after rebooting in Step 3.)
+
+Step 3: Clean Up & Re-Engage the LAN-Lock
+
+As soon as the updates finish, run this block to purge unused dependencies, wipe the downloaded package cache to save OS partition space, and immediately restore the internet lockdown:
+bash
+apt autoremove --purge -y && apt clean && rm -rf /var/lib/apt/lists/*
+chmod +x /etc/dhcp/dhclient-enter-hooks.d/no-default-route
+nft -f /etc/nftables.conf
+dhclient -r && dhclient
+
+
+If a New Kernel Was Installed
+
+Debian protects the currently running kernel from deletion until you reboot into the new one. If linux-image-* was updated in Step 2, reboot the appliance first (it will boot straight back into its locked-down state), then run the purge command once more from the offline prompt:
+bash
+reboot
+Use code with caution.
+(After the system restarts):
+bash
+apt autoremove --purge -y
+
+
+Step 4: Verify Lockdown & Free Space
+
+Confirm that internet routing is completely blocked again and check your remaining OS drive space:
+bash
+ping -c 2 8.8.8.8
+df -h /
+Use code with caution.
+• Expected Result: ping should immediately fail with Operation not permitted or Network is unreachable, and df -h / will show your reclaimed root partition space.

@@ -1,0 +1,16 @@
+If you are going to build the ISO with WSL2 in Windows 11, you must first install Debian Linux. The default WSL2 Linux install is Ubuntu.
+
+
+Step-by-Step Installation
+
+1. Open PowerShell as Administrator
+	• Right-click the Start button and select Terminal (Admin) or PowerShell (Admin).
+2. Install WSL and Debian
+	• Run the installation command specifying Debian as the target distribution:powershell
+wsl --install -d Debian
+	• Windows will automatically enable the required platform features, download the latest WSL 2 kernel, and install Debian.
+3. Restart Your Computer
+	• If prompted, restart your Windows 11 PC to finalize the system changes.
+4. Complete Debian Setup
+	• After rebooting, a console window will open and ask you to create a new UNIX username and password for your Debian environment.
+	• Once finished, you will be dropped into the Debian command-line interface

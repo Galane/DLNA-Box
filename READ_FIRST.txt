@@ -1,0 +1,15 @@
+Suggested reading order of these documents before you start.
+
+READ_FIRST.txt
+
+Install_Debian_WSL2_Windows11.txt (skip if using a PC directly booted into Debian Linux)
+
+DLNA-BOX_features.txt
+
+DLNA-BOX_User_Guide.txt
+
+DLNA-BOX_build_instructions.txt
+
+DLNA-BOX_Updating_Debian.txt (only if you want to look for updates for the DLNA server and other functions)
+
+create-dlna-iso.sh (The script that does all the "magic". Do not edit or save with Windows text editors.)

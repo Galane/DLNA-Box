@@ -1,0 +1,33 @@
+DLNA-BOX Appliance: System Overview & Features
+
+DLNA-BOX is a lightweight, self-contained media server operating system built on Debian 12 (Bookworm). Designed specifically for compact, low-power hardware, it turns a mini PC into a dedicated, plug-and-play home media appliance without requiring any Linux command-line experience.
+
+Core Appliance Features
+
+
+1. Zero-Config Plug-and-Play Media Streaming
+
+• Instant Network Discovery: Uses Avahi (mDNS) and WSDD so the server automatically appears in Windows File Explorer (\\DLNA-BOX\Media) and on Mac/Linux devices right out of the box.
+• Automatic DLNA Broadcasting: Runs MiniDLNA with real-time file monitoring (inotify). Any movies, TV shows, music, or photos dropped into the shared folder immediately appear on Smart TVs, Roku, PlayStation, Xbox, and mobile media players without manual library refreshes.
+• Open Guest Access by Default: Ships ready to use with no complicated initial setup—anyone on your local network can immediately drag and drop media files into the shared folder.
+
+2. Strict "LAN-Locked" Privacy & Security
+
+• Complete Internet Isolation: Configured with a strict nftables firewall and DHCP routing rules that block all incoming and outgoing WAN/internet traffic. Your media library stays 100% inside your home network, preventing telemetry, unauthorized remote access, or accidental exposure to the public internet.
+• Zero-Footprint Dormant Web GUI: Includes a lightweight Python settings dashboard on Port 8080 (http://dlna-box.local:8080). It uses systemd socket activation, meaning the web server uses 0 MB of RAM until you actually open the page in a browser, and automatically shuts itself down after 5 minutes of inactivity.
+
+3. Optional Parental & Multi-User Controls
+
+While ready to use immediately in Guest Mode, setting a Master Admin Password in the web dashboard unlocks advanced family and multi-user management:
+• Private User Accounts: Switch from open guest access to password-protected personal logins with a single click.
+• Per-User Storage Quotas: Assign hard gigabyte limits to individual users so one person cannot accidentally fill up the entire media drive.
+• Time-of-Day Access Schedules: Uses Linux PAM time restrictions to control which days of the week and hours of the day specific users can access the media share.
+
+4. Flexible Deployment & Hardware Optimization
+
+• Dual-Mode Bootable ISO: Boot directly from a USB flash drive to run the entire appliance safely in RAM (Test Mode) with zero changes to your computer, or launch the built-in guided installer.
+• Interactive Dual-Drive Installer: Supports both single-drive setups and split-drive configurations (for example, installing the OS on a fast internal M.2 SSD while dedicating a larger 2.5-inch SATA hard drive or SSD strictly to media storage).
+• Flash-Friendly & Low-RAM Tuned:
+	• Uses zram compressed swap in memory and mounts temporary/log directories in RAM (tmpfs) with noatime disk flags to prevent unnecessary wear on SSDs.
+	• Automatically enables discard=async (TRIM) when installed on solid-state drives, and creates a dedicated swap partition if pairing an OS SSD with a mechanical media hard drive.
+	• Supports both modern UEFI and legacy BIOS systems out of the box

@@ -1,0 +1,86 @@
+DLNA-BOX ISO Build Guide
+
+
+1. Update Your System & Install Required Tools
+
+Open your terminal and run the following commands to refresh your package list, update existing packages, and install live-build along with sudo (if your minimal Debian install does not already have it):
+bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y live-build sudo
+ 
+Note: If you are logged in as root on a fresh minimal install without sudo configured yet, run apt update && apt install -y live-build sudo as root. Then add your regular user to the sudo group with usermod -aG sudo your_username and log back in.
+
+2. Verify Disk Space and WSL2 Requirements
+
+• Free Disk Space: Ensure you have at least 10 GB to 15 GB of free space in your Debian filesystem (df -h ~), as live-build caches Debian packages and builds the root filesystem before compressing it into the .iso.
+• Native Linux Filesystem: Keep your working directory inside the native Linux filesystem (such as $HOME/dlna-iso, which the script already uses) rather than a mounted Windows drive (/mnt/c/), as Windows file permissions will break chroot and systemd setups inside the ISO.
+
+3. Get the Build Script into Debian
+
+Choose either Method A (pasting the code manually) or Method B (transferring an existing create-dlna-iso.sh file).
+
+Method A: Create the Script Manually in Terminal
+
+1. Create and open a new script file in your home directory:bash
+nano ~/create-dlna-iso.sh
+ 
+2. Paste the complete script contents into the editor, then save and exit (Ctrl+O, Enter, then Ctrl+X).
+3. Make it executable and run it as your normal user (it will prompt for your sudo password when building):bash
+chmod +x ~/create-dlna-iso.sh
+~/create-dlna-iso.sh
+ 
+
+Method B: Transfer an Existing create-dlna-iso.sh File
+
+
+Option 1: Copying the File in WSL2 (Windows 11)
+
+• Using Windows File Explorer:
+	1. Open File Explorer on your Windows 11 desktop.
+	2. Look at the bottom of the left-hand navigation pane for the Linux icon (Tux the penguin) and click it.
+	3. Open your Debian folder, then open home, and finally open your username folder.
+	4. Drag and drop or paste create-dlna-iso.sh directly into that folder.
+• Using the Debian Terminal:
+If you saved the file to your Windows Downloads folder, copy it to your Linux home directory (~):bash
+cp /mnt/c/Users/YourWindowsUser/Downloads/create-dlna-iso.sh ~/
+ 
+If your Windows username has spaces, wrap the path in double quotes:bash
+cp "/mnt/c/Users/Your Windows User/Downloads/create-dlna-iso.sh" ~/
+ 
+
+Option 2: Copying the File in a Normal Debian PC Install
+
+• From a USB Flash Drive:
+	1. Plug the USB drive containing create-dlna-iso.sh into the Debian PC.
+	2. If using a desktop environment (like GNOME or XFCE), open the Files app, click your USB drive, and copy create-dlna-iso.sh into your Home folder.
+	3. If using a text-only terminal, mount the USB drive and copy it over (replace sdX1 with your USB partition name from lsblk):bash
+sudo mkdir -p /mnt/usb
+sudo mount /dev/sdX1 /mnt/usb
+cp /mnt/usb/create-dlna-iso.sh ~/
+sudo umount /mnt/usb
+ 
+• Over Your Local Network (From Windows):
+If SSH is enabled on your Debian PC, open Command Prompt or PowerShell on Windows and send the file to your home folder (~):cmd
+scp C:\Users\YourWindowsUser\Downloads\create-dlna-iso.sh debian_user@debian_ip:~/
+ 
+If your Windows username has spaces, wrap the source path in double quotes:cmd
+scp "C:\Users\Your Windows User\Downloads\create-dlna-iso.sh" debian_user@debian_ip:~/
+ 
+
+Final Step for Method B: Fix Windows Line Endings & Run
+
+If you downloaded or saved create-dlna-iso.sh in Windows, it likely has Windows-style line endings (CRLF) that cause Linux bash to throw \r: command not found errors. Run these commands in your Debian terminal to fix the line endings, make it executable, and start the build:
+bash
+cd ~
+sed -i 's/\r$//' create-dlna-iso.sh
+chmod +x create-dlna-iso.sh
+./create-dlna-iso.sh
+ 
+
+4. Locate Your Finished ISO
+
+Once the build completes (typically 5–10 minutes), your bootable hybrid ISO image will be located at:
+text
+~/dlna-iso/build/live-image-amd64.hybrid.iso
+ 
+(If you built this inside WSL2, you can copy it to your Windows Downloads folder with cp ~/dlna-iso/build/live-image-amd64.hybrid.iso "/mnt/c/Users/Your Windows User/Downloads/" so you can write it to a USB drive using Rufus or Balena Etcher.)

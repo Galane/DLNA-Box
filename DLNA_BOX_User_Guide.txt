@@ -1,0 +1,60 @@
+DLNA-BOX Quick-Start User Guide
+
+Once your DLNA-BOX is powered on and plugged into your home router with an Ethernet cable, it automatically sets itself up. You do not need a keyboard, mouse, or monitor attached to the box to use it.
+
+1. Adding Media from a Windows PC (Windows 10 & 11)
+
+Your computer will see the DLNA-BOX just like an external hard drive on your network.
+
+Method A: Using File Explorer (Automatic)
+
+1. Click the File Explorer icon (the yellow folder) on your taskbar.
+2. Look at the left-hand sidebar, scroll to the bottom, and click Network.
+	• Note: If Windows asks to turn on network discovery at the top of the window, click the banner and select Turn on network discovery and file sharing.
+3. Double-click DLNA-BOX, then open the Media folder.
+4. Drag and drop your movies, TV shows, music, or photos into the folders inside.
+
+Method B: Direct Address (If It Doesn't Appear Automatically)
+
+1. Press the Windows Key + R on your keyboard to open the Run box.
+2. Type \\DLNA-BOX\Media and press Enter.
+3. The shared media folder will open immediately. (Tip: Drag this folder to your Quick Access sidebar so you can reach it with one click next time.)
+
+2. Adding Media from a Mac
+
+1. Open Finder (the blue and white smiley face icon on your Dock).
+2. In the top menu bar at the very top of your screen, click Go, then select Connect to Server... (or press Command + K).
+3. In the Server Address box, type:text
+smb://DLNA-BOX/Media
+
+4. Click Connect.
+5. When asked how you want to connect, select Guest and click Connect again.
+6. The Media folder will open on your screen. Drag and drop your files right in.
+
+3. Watching & Listening on a Smart TV or Streaming Device
+
+Because DLNA-BOX automatically broadcasts your files over your home network, no special apps or logins are required on your TV.
+
+On Most Smart TVs (Samsung, LG, Sony, Hisense, TCL)
+
+1. Make sure your TV is connected to the same home Wi-Fi or router as the DLNA-BOX.
+2. Press the Source or Input button on your TV remote.
+3. Look for DLNA-BOX in the list of inputs (it may appear with a server or folder icon) and select it.
+4. Browse through Videos, Music, or Photos and press Play.
+
+On Roku, Apple TV, Fire TV, PlayStation, or Xbox
+
+• Roku: Open the Roku Media Player channel (free from the Roku Channel Store) and select DLNA-BOX.
+• PlayStation 4 / 5 or Xbox: Open the built-in Media Player app and select DLNA-BOX.
+• Fire TV / Apple TV / Phones & Tablets: Open any free media player app that supports local networks (such as VLC or Kodi), go to Local Network, and select DLNA-BOX.
+(Note: Whenever you add new files from your computer, they automatically appear on your TV within 60 seconds—no need to restart anything.)
+
+4. Optional: Opening the Settings Dashboard
+
+If you ever want to check how much storage space is left, set up private user passwords, or limit viewing hours for kids, you can open the built-in control panel from any web browser on your home network:
+1. Open Chrome, Edge, Safari, or Firefox on your computer or phone.
+2. Type the following into the address bar and press Enter:text
+http://dlna-box.local:8080
+Use code with caution.
+(If your device doesn't support .local addresses, check your router's connected devices list—or the screen attached to the box—for its IP address, and visit http://192.168.x.x:8080 instead.)
+3. The dashboard stays completely asleep using zero memory until you load this page, and goes back to sleep 5 minutes after you close it.

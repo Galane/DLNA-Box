@@ -1,0 +1,86 @@
+DLNA-BOX USB Flashing & Hardware Installation Guide
+
+This guide walks through creating a bootable USB installer from your DLNA-BOX-amd64.iso file, preparing your Lenovo ThinkCentre M700 Tiny, and installing the DLNA-BOX Appliance onto your internal drives.
+
+Part 1: Flash the ISO to a USB Drive
+
+You will need a USB flash drive that is at least 2 GB or larger. Warning: Everything currently on the USB drive will be erased during this process.
+
+Option A: Using Rufus (Windows)
+
+1. Download and open Rufus (rufus.ie).
+2. Plug your USB flash drive into your computer and select it under the Device dropdown at the top.
+3. Click the SELECT button and choose your live-image-amd64.hybrid.iso file.
+4. Leave the partition scheme and file system settings at their defaults (Rufus automatically configures these for hybrid Debian ISOs).
+5. Click START.
+	• Note: If Rufus pops up a window asking whether to write in ISO Image mode or DD Image mode, choose Write in ISO Image mode (recommended) and click OK.
+6. Confirm the data-erasure warning and wait for the green READY bar, then safely eject the USB drive.
+
+Option B: Using Balena Etcher (Windows, Mac, or Linux)
+
+1. Download and open Balena Etcher.
+2. Click Flash from file and select live-image-amd64.hybrid.iso.
+3. Click Select target and check the box next to your USB flash drive.
+4. Click Flash! and wait for the flashing and validation steps to finish before removing the drive.
+
+Option C: Using the Linux Terminal (dd)
+
+If you are on a Linux desktop or server, check your USB drive's device name with lsblk (for example, /dev/sdb), ensure none of its partitions are mounted, and write the image directly:
+bash
+sudo dd if=~/dlna-iso/build/live-image-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync
+Use code with caution.
+(Replace /dev/sdX with your actual USB drive letter—never include a partition number like sdb1.)
+
+Part 2: Prepare the ThinkCentre M700 Tiny
+
+Before powering on the mini PC, make sure your drives and cables are connected:
+1. Internal Drives:
+	• OS Drive: Install your M.2 SATA III SSD into the M.2 slot on the motherboard.
+	• Media Storage Drive: Install your 2.5-inch SATA hard drive or SSD into the internal drive caddy.
+2. External Connections:
+	• Plug a monitor (DisplayPort or VGA), a USB keyboard, and an Ethernet cable connected to your home router into the back of the ThinkCentre M700 Tiny.
+	• Plug your newly flashed DLNA-BOX USB installer into one of the front or rear USB ports.
+
+Part 3: Boot from the USB Installer
+
+1. Press the Power button on the front of the ThinkCentre M700 Tiny.
+2. Immediately begin tapping the F12 key repeatedly (about twice per second) as soon as the Lenovo splash screen appears to open the Startup Device Menu.
+	• (Tip: If the system skips past the boot menu, reboot and tap F1 to enter BIOS Setup, verify that USB Boot is enabled under the Startup tab, and press F10 to save and exit.)
+3. Use the arrow keys to highlight your USB flash drive in the boot list and press Enter.
+4. At the DLNA-BOX GRUB boot screen, press Enter to load the system.
+
+Part 4: Run the Guided Hardware Installer
+
+Once the system finishes booting into the console, the DLNA-BOX Live & Installer menu will appear automatically on your screen.
+
+Step 1: Launch the Installer
+
+1. Highlight 1 — Install DLNA-BOX to Internal SSD / HDD and press Enter.
+
+Step 2: Choose Your Operating System Drive
+
+1. From the list of detected internal drives, select your M.2 SSD as the OS Drive and press Enter.
+	• Note: The installer automatically hides your USB boot drive from this list so you cannot accidentally erase it.
+
+Step 3: Choose Your Media Storage Drive
+
+1. Select your 2.5-inch SATA hard drive or SSD as the Media Storage Drive and press Enter.
+	• (If you are only using a single drive in the system, select SAME to let the installer partition an 8 GB OS partition and dedicate the rest of the drive to media).
+	• Automatic Dual-Drive Tuning: When pairing an SSD for the OS with a spinning 2.5-inch hard drive for media, the installer automatically creates a 4 GB swap partition on the hard drive and enables flash-friendly discard=async (TRIM) options on the SSD.
+
+Step 4: Pre-Create Default Media Folders
+
+1. When prompted, select Yes to automatically create the standard Movies, TV Shows, Music, and Photos folders inside /srv/media.
+
+Step 5: Confirm & Complete Installation
+
+1. Review the summary screen showing your chosen OS Drive and Media Drive.
+2. Select Yes to begin partitioning, formatting, copying the system files, and installing the bootloader.
+3. When the Installation Complete! message appears:
+	• Unplug the USB flash drive from the ThinkCentre M700 Tiny.
+	• Press Enter (OK) to reboot.
+
+Part 5: First Boot & Going Headless
+
+1. After rebooting, the ThinkCentre M700 Tiny will start directly from your internal M.2 SSD and display the DLNA-BOX APPLIANCE READY (LAN-LOCKED) status banner along with its local IP address.
+2. Once you see this banner, the appliance is live on your network. You can now safely unplug the monitor and keyboard and tuck the mini PC away next to your router—it will run silently and start up automatically whenever powered on.
